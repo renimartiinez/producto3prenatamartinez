@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html>
+<style>
+table, th, td {
+
+  border:1px solid black;
+
+}
+</style>
+<body>
+    <center>
+  <img src="assets/logo2-hospital-del-prado.png" width="400" height="236"> 
+  <p>Av. Bugambilias No. 50, Fraccionamiento El Prado, C.P. 22105, Tijuana, Baja California</p>
+<h1>Historia Clínica acorde con la NOM vigente 168-SSA1-1998</h1>
+  </center>
+<table style="width:100%">
+
+  <tr>
+    <td>
+    <label>Médico tratante:</label><br>
+    <input type="text" id="medicotratante"  placeholder="Renata Martínez Becerril">
+    </td>
+    <td>
+    <label>Fecha de historia clínica:</label><br>
+    <input type="text" id="fechadehistoriaclinica"  placeholder="13/04/2026"><br><br>
+    </td>
+  </tr>
+
+  <tr>
+    <td>
+    <label>Nombre Paciente:</label><br>
+    <input type="text" id="nombrepaciente" placeholder="Camila Alcantar Garrido"><br><br>   
+    </td>
+    <td>
+    <label>Edad:</label><br> 
+    <input type="text" id="edad" placeholder="17 años" ><br><br>   
+    <label>Sexo:</label><br>
+    <input type="text" id="sexo" placeholder="femenino"><br><br> 
+    </td>
+  </tr>
+
+    <tr>
+    <td>
+    <label>Domicilio:</label><br>
+    <input type="text" id="domicilio" placeholder="Avenida del bosque, Jardines de Chapultepec 22020"><br><br>    
+    </td>
+    <td>
+    <label>Teléfono:</label><br> 
+    <input type="text" id="telefono" placeholder="663-101-9432"><br><br>     
+    </td>
+  </tr>
+   
+    <tr>
+    <td>
+    <label>Datos completos del familiar responsable:</label><br>
+    <input type="text" id="datoscompletosdefamiliarresponsable" placeholder="Luisa Salinas Maupome"><br><br>   
+    </td>
+    <td>
+    <label>Religión:</label><br>
+    <input type="text" id="religion" placeholder="Católica"><br><br>     
+    </td>
+  </tr>
+
+    <tr>
+    <td>
+    <label>Fecha de nacimiento:</label><br>
+    <input type="text" id="fechadenacimiento" placeholder="29/05/2008"><br><br>   
+    </td>
+    <td>
+    <label>Peso:</label><br>
+    <input type="text" id="peso"placeholder="52 kg" ><br><br>
+    </td>
+  </tr>
+
+
+
+
+
+</table>
+
+<button onclick="enviar()">Guardar</button>
+
+     <p id="mensaje"></p>
+
+    <script>
+function enviar() {
+
+const medicotratante = document.getElementById("medicotratante").value;
+const nombrepaciente = document.getElementById("nombrepaciente").value;
+const domicilio = document.getElementById("domicilio").value;
+const datoscompletosdefamiliarresponsable = document.getElementById("datoscompletosdefamiliarresponsable").value;
+const fechadenacimiento = document.getElementById("fechadenacimiento").value;
+const fechadehistoriaclinica = document.getElementById("fechadehistoriaclinica").value;
+const edad = document.getElementById("edad").value;
+const sexo = document.getElementById("sexo").value;
+const telefono = document.getElementById("telefono").value;
+const religion = document.getElementById("religion").value;
+const peso = document.getElementById("peso").value;
+
+if (
+    medicotratante === "" ||
+    nombrepaciente === "" ||
+    domicilio === "" ||
+    datoscompletosdefamiliarresponsable === "" ||
+    fechadenacimiento === "" ||
+    fechadehistoriaclinica === "" ||
+    edad === "" ||
+    sexo === "" ||
+    telefono === "" ||
+    religion === "" ||
+    peso === ""
+) {
+    document.getElementById("mensaje").innerText = "Completa todos los campos";
+    return;
+}
+
+const datos = {
+    medicotratante: medicotratante,
+    nombrepaciente: nombrepaciente,
+    domicilio: domicilio,
+    datoscompletosdefamiliarresponsable: datoscompletosdefamiliarresponsable,
+    fechadenacimiento: fechadenacimiento,
+    fechadehistoriaclinica: fechadehistoriaclinica,
+    edad: edad,
+    sexo: sexo,
+    telefono: telefono,
+    religion: religion,
+    peso: peso,
+};
+
+fetch("https://script.google.com/macros/s/AKfycbxeYRaf12J_ppfBeOJQ1wbAxw78wWicucM5r427hLomStcmhXqUAlrUF6knDoGGQvcd/exec", {
+    method: "POST",
+    body: JSON.stringify(datos),
+    mode: "no-cors"
+})
+.then(() => {
+    document.getElementById("mensaje").innerText = "Datos enviados";
+})
+.catch(() => {
+    document.getElementById("mensaje").innerText = "Error al enviar";
+});
+
+//Limpiar
+document.getElementById("medicotratante").value = "";
+document.getElementById("nombrepaciente").value = "";
+document.getElementById("domicilio").value = "";
+document.getElementById("datoscompletosdefamiliarresponsable").value = "";
+document.getElementById("fechadenacimiento").value = "";
+document.getElementById("fechadehistoriaclinica").value = "";
+document.getElementById("edad").value = "";
+document.getElementById("sexo").value = "";
+document.getElementById("telefono").value = "";
+document.getElementById("religion").value = "";
+document.getElementById("peso").value = "";
+
+}
+</script>
+
+
+<h2>Antecedentes hereditarios y familiares</h2>
+
+<table style="width:100%">
+<tr>
+    <td>
+    <p>Padecimiento:</p>    
+    <label>-Hipotiroidismo</label><br>
+    <label>-Migraña crónica</label><br>
+    </td>
+    <td>
+    <p>Familiar que lo padece:</p>
+    <label>-Abuela Materna</label><br>
+    <label>-Hermana</label><br>
+    </td>
+  </tr>
+</table>
+
+<h2>Antecedentes personales no patológicos</h2>
+<table style="width:100%">
+
+  <tr>
+    <td>
+    <label>Lugar de nacimiento:</label><br>
+    <input type="text"  placeholder="San Diego, California">
+    </td>
+    <td>
+    <label>Lugar de residencia:</label><br>
+    <input type="text"  placeholder="Tijuana, Baja California"><br><br>
+    <label>Fecha:</label><br>
+    <input type="text"  placeholder="Hace 7 años"><br><br>
+    </td>
+  </tr>
+
+<tr>
+    <td>
+    <label>Hábito tabáquico:</label><br>
+    <input type="text"  placeholder="nunca">
+    </td>
+    <td>
+    <label>Ocupación actual:</label><br>
+    <input type="text"  placeholder="estudiante"><br><br>
+    </td>
+  </tr>
+
+<tr>
+    <td>
+    <label>Hábito alcohólico:</label><br>
+    <input type="text"  placeholder="ocasionalmente">
+    </td>
+    <td>
+    <label>Tipo de sangre:</label><br>
+    <input type="text"  placeholder="O Rh negativo"><br><br>
+    </td>
+  </tr>
+
+<tr>
+    <td>
+    <label>Ejercicio:</label><br>
+    <input type="text"  placeholder="5 veces por semana">
+    </td>
+    <td>
+    <label>Hábitos de higiene:</label><br>
+    <input type="text"  placeholder="Buenos hábitos de higiene personal"><br><br>
+    </td>
+  </tr>
+
+<tr>
+    <td>
+    <label>Adicciones:</label><br>
+    <input type="text"  placeholder="niega">
+    </td>
+    <td>
+    <label>Alergias:</label><br>
+    <input type="text"  placeholder="polen, penicilina, polvo"><br><br>
+    </td>
+  </tr>
+  </table>
+
+<h2>Antecedentes personales patológicos</h2>
+<table style="width:100%">
+<tr>
+    <td>
+    <p>Antecedentes:</p>   
+    <label>-Alergia leve al polvo</label><br>
+    <label>-Amigdalitis frecuente en la infancia</label><br>
+    <label>-Fractura de tobillo derecho a los 12 años</label><br>
+    <label>-Miopía</label><br>
+    </td>
+    <td>
+    <p>Fecha de inicio:</p>
+    <label>-</label><br>
+    <label>-Infancia</label><br>
+    <label>-Hace 5 años</label><br>
+    <label>-Hace 3 años</label><br>
+    </td>
+  </tr>
+</table>
+
+<h2>Antecedentes Ginecoobstetricos:</h2>
+<table style="width:100%">
+ <tr>
+    <td>
+    <label>Menarca:</label><br>
+    <input type="text"  placeholder="12 años">
+    </td>
+    <td>
+    <label>FUR:</label><br>
+    <input type="text"  placeholder="hace tres semanas"><br><br>
+    </td>
+    <td>
+    <label>Método anticonceptivo:</label><br>
+    <input type="text"  placeholder="Ninguno"><br><br>
+    </td>
+  </tr>
+
+<tr>
+    <td>
+    <label>G: 0    P: 0    C: 0    A: 0</label><br>
+    </td>
+    <td>
+    <label>Fecha papanicolaou:</label><br>
+    <input type="text"  placeholder="nunca"><br><br>
+    </td>
+    <td>
+    <label>Fecha mastografía:</label><br>
+    <input type="text"  placeholder="no aplica"><br><br>
+    </td>
+  </tr>
+</table>
+
+<h2>Medicación actual:</h2>
+<table style="width:100%">
+ <tr>
+    <td>
+    <p>Medicamento:</p><br>
+    <label>Ibuprofeno(ocasional)</label><br><br>
+    <label>Vitaminas multivitamínias</label><br><br>
+    </td>
+    <td>
+    <p>Dosis:</p><br>
+    <label>400 mg en caso de dolor menstrual</label><br><br>
+    <label>1 tableta al día</label><br><br>
+    </td>
+    <td>
+    <p>Fecha de inicio:</p><br>
+    <label>Hace un aňo</label><br><br>
+    <label>Hace 6 meses</label><br><br>
+    </td>
+</tr>
+</table>
+
+<h2>Padecimiento actual:</h2>
+<table style="width:100%">
+ <tr>
+    <td>
+    <p>Refiere inicio de padecimiento desde hace 4 días con cansancio general, dolor de cabeza ocasional, dolor muscular leve y dificultad para dormir debido al estrés escolar. Niega fiebre y síntomas respiratorios.</p><br>
+    </td>
+  </tr>
+</table>
+
+<h2>Interrogatorio por Aparatos y Sistemas:</h2>
+<label>Digestivo: Apetito conservado, niega náusea y vómito.</label><br>
+<label>Respiratorio: Niega síntomas.</label><br>
+<label>Circulatorio: Niega síntomas.</label><br>
+<label>Musculoesquelético: Dolor muscular leve en la espalda por malas posturas al estudiar.</label><br>
+<label>Nervioso: Cefalea ocasional.</label><br>
+<label>Urinario: Niega síntomas.</label><br>
+<label>Reproductor: Interrogado y negado.</label><br>
+<label>Sentidos: Uso ocasional de lentes para leer.</label><br>
+
+<h2>Exploración física:</h2>
+<table style="width:100%">
+ <tr>
+    <td>
+    <label>TA: 112\74 mmHg</label><br>
+    </td>
+    <td>
+    <label>Pulso: 78 por min</label><br>
+    </td>
+    <td>
+    <label>FR: 18 por min</label><br>
+    </td>
+      <td>
+    <label>Sat: 98%</label><br>
+    </td>
+    <td>
+    <label>Temp: 36.8 oC </label><br>
+    </td>
+  </tr>
+
+<tr>
+<td colspan="5">
+ <label>Inspección: Paciente femenina consciente, orientada en tiempo, lugar y persona, con adecuada higiene y estado general conservado.</label><br>
+ <label>Auscultación: Campos pulmunares bien ventilados, sin ruidos agregados. Ruidos cardiacos rítmicos, sin alteraciones.</label><br>
+ <label>Palpación: Abdomen blando, depresible, sin dolor a la palpación. Extremidades íntegras, sin edema.</label><br>
+ <label>Percusión: Sin alteraciones aparentes.</label><br>
+ <label>Instrumental o armada: Sin uso de equipo especializado.</label><br>
+</td>
+</tr>
+</table>
+
+<h2>Exámenes de laboratorio y gabinete:</h2>
+<p>- Biometría hemática.</p>
+<p>- Exámen general de orina.</p>
+<p>- Química sanguínea.</p>
+
+<h2>Impresión diagnóstica:</h2>
+<p>- Cefalea tensional y fatiga relacionada con el estrés.</p>
+
+<h2>Plan diagnóstico:</h2>
+<p>- Valoración clínica y seguimiento de síntomas.</p>
+
+<h2>Plan terapéutico:</h2>
+<p>- Reposo relativo, adecuada hidratación, mantener horarios regulares de sueño (8 horas aproximadamente) y manejo del estrés. Ibuprofeno 400 mg vía oral en caso de cefalea tensional o dolor muscular leve.</p>
+<br><br>
+
+
+<center>
+<h3>Renata Martínez</h3>
+<div style="border-bottom:1px solid black; width:300px;"></div>
+
+<p>Nombre y Firma de quien realiza la historia clínica</p>
+</center>
+<br><br><br>
+<h3>Equipo:</h3>
+<label>-Renata Martínez</label><br>
+<label>-Camila Alcantar</label><br>
+<label>-Luisa Salinas</label><br>
+
+</body>
+</html>
